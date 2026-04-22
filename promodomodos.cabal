@@ -1,0 +1,97 @@
+cabal-version:      3.0
+name:               promodomodos
+version:            0.1.0.0
+synopsis:           PLAI Haskell exercises with self-check tests
+build-type:         Simple
+
+common warnings
+    ghc-options:  -Wno-unused-matches -Wno-unused-local-binds
+                  -Wno-missing-methods -Wno-orphans -Wno-incomplete-patterns
+
+common lang
+    default-language: Haskell2010
+    default-extensions: InstanceSigs, FlexibleInstances
+
+library
+    import:           warnings, lang
+    hs-source-dirs:   src
+    build-depends:    base >=4.17 && <5
+    exposed-modules:
+        U02.Student, U02.Solution,
+        U03.Student, U03.Solution,
+        U04.Student, U04.Solution,
+        U05.Student, U05.Solution,
+        U06.Student, U06.Solution,
+        U07.Student, U07.Solution,
+        U08.Student, U08.Solution,
+        U09.Student, U09.Solution,
+        U10.Student, U10.Solution,
+        U11.Student, U11.Solution,
+        U12.Student, U12.Solution,
+        U13.Student, U13.Solution
+
+common testdeps
+    import:           warnings, lang
+    hs-source-dirs:   test
+    build-depends:    base, promodomodos, hspec, QuickCheck
+    ghc-options:      -threaded
+
+test-suite u02
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U02Spec.hs
+
+test-suite u03
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U03Spec.hs
+
+test-suite u04
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U04Spec.hs
+
+test-suite u05
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U05Spec.hs
+
+test-suite u06
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U06Spec.hs
+
+test-suite u07
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U07Spec.hs
+
+test-suite u08
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U08Spec.hs
+
+test-suite u09
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U09Spec.hs
+
+test-suite u10
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U10Spec.hs
+
+test-suite u11
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U11Spec.hs
+
+test-suite u12
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U12Spec.hs
+
+test-suite u13
+    import:           testdeps
+    type:             exitcode-stdio-1.0
+    main-is:          U13Spec.hs

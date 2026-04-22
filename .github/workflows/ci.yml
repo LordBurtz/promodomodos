@@ -1,0 +1,74 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  sheet:
+    name: ${{ matrix.sheet }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sheet: [u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12, u13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.6'
+          cabal-version: '3.10'
+      - name: Cache cabal store
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/store
+            dist-newstyle
+          key: ${{ runner.os }}-ghc9.6-${{ hashFiles('promodomodos.cabal', 'cabal.project') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc9.6-
+      - run: cabal update
+      - run: cabal build ${{ matrix.sheet }}
+      - run: cabal test ${{ matrix.sheet }} --test-show-details=streaming
+
+  aggregate:
+    name: overall
+    needs: sheet
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compute and publish overall status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Count job results from this workflow run (only the 'sheet' matrix jobs).
+          jobs_json=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --paginate)
+          total=$(echo "$jobs_json" | jq '[.jobs[] | select(.name | startswith("u"))] | length')
+          passed=$(echo "$jobs_json" | jq '[.jobs[] | select(.name | startswith("u") and .conclusion == "success")] | length')
+          echo "Passed $passed of $total sheets"
+
+          if [ "$passed" -eq "$total" ] && [ "$total" -gt 0 ]; then
+            state=success
+            desc="all $total sheets passing"
+          elif [ "$passed" -eq 0 ]; then
+            state=failure
+            desc="0 of $total sheets passing"
+          else
+            state=pending
+            desc="partial: $passed of $total sheets passing"
+          fi
+
+          gh api "repos/$REPO/statuses/$SHA" \
+            -f state="$state" \
+            -f context="overall" \
+            -f description="$desc" \
+            -f target_url="https://github.com/$REPO/actions/runs/$RUN_ID"
