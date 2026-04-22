@@ -29,14 +29,21 @@ library
         U10.Student, U10.Solution,
         U11.Student, U11.Solution,
         U12.Student, U12.Solution,
-        U13.Student, U13.Solution
+        U13.Student, U13.Solution,
+
+library spec-helpers
+    import:           warnings, lang
+    visibility:       public
+    hs-source-dirs:   test-support
+    exposed-modules:  SpecHelpers
+    build-depends:    base, hspec, hspec-core
 
 common testdeps
     import:           warnings, lang
     hs-source-dirs:   test
-    build-depends:    base, promodomodos, hspec, hspec-core, QuickCheck
+    build-depends:    base, promodomodos, promodomodos:spec-helpers,
+                      hspec, hspec-core, QuickCheck
     ghc-options:      -threaded
-    other-modules:    SpecHelpers
 
 test-suite u02
     import:           testdeps
