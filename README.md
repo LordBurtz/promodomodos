@@ -31,7 +31,7 @@ cabal test u05 --test-show-details=streaming
 ./scripts/test-summary.sh
 ```
 
-Runs every suite and prints lines like `u02: passed 27 / 27`.
+Runs every suite
 
 ## Think my tests are wrong?
 

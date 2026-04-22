@@ -1,8 +1,7 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
-import qualified U05.Solution as S
-import U05.Solution (Player(..), Foot(..), Position(..))
+import U05.Student
 
 main :: IO ()
 main = hspec $ do
@@ -14,19 +13,19 @@ main = hspec $ do
       benzema = Player "Benzema"  "Al-Ittihad"   9 RightF Forward
 
   describe "sameTeam" $ do
-    it "empty is trivially True"  $ S.sameTeam [] `shouldBe` True
-    it "single is True"           $ S.sameTeam [messi] `shouldBe` True
-    it "same team"                $ S.sameTeam [messi, suarez, alba] `shouldBe` True
-    it "mixed teams"              $ S.sameTeam [messi, benzema] `shouldBe` False
+    it "empty is trivially True"  $ sameTeam [] `shouldBe` True
+    it "single is True"           $ sameTeam [messi] `shouldBe` True
+    it "same team"                $ sameTeam [messi, suarez, alba] `shouldBe` True
+    it "mixed teams"              $ sameTeam [messi, benzema] `shouldBe` False
 
   describe "uniqueNumbers" $ do
-    it "empty"               $ S.uniqueNumbers [] `shouldBe` True
-    it "all different"       $ S.uniqueNumbers [messi, suarez, busq] `shouldBe` True
-    it "duplicate 9"         $ S.uniqueNumbers [suarez, benzema] `shouldBe` False
+    it "empty"               $ uniqueNumbers [] `shouldBe` True
+    it "all different"       $ uniqueNumbers [messi, suarez, busq] `shouldBe` True
+    it "duplicate 9"         $ uniqueNumbers [suarez, benzema] `shouldBe` False
 
   describe "coverPositions" $ do
-    it "empty -> False"                 $ S.coverPositions [] `shouldBe` False
+    it "empty -> False"                 $ coverPositions [] `shouldBe` False
     it "all positions present"          $
-      S.coverPositions [messi, busq, alba, martinez] `shouldBe` True
+      coverPositions [messi, busq, alba, martinez] `shouldBe` True
     it "missing goalkeeper"             $
-      S.coverPositions [messi, busq, alba] `shouldBe` False
+      coverPositions [messi, busq, alba] `shouldBe` False

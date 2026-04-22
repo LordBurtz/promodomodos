@@ -2,7 +2,7 @@ module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
 import Test.QuickCheck ( Testable(property) )
-import qualified U07.Solution as S
+import qualified U07.Student as S
 
 main :: IO ()
 main = hspec $ do

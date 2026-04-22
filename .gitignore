@@ -3,3 +3,4 @@ dist/
 .ghc.environment.*
 *.hi
 *.o
+*.pdf

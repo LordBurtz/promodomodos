@@ -1,8 +1,8 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
-import qualified U11.Solution as S
-import U11.Solution (Liste(..), Box(..))
+import qualified U11.Student as S
+import U11.Student (Liste(..), Box(..))
 
 takeL :: Int -> Liste a -> [a]
 takeL 0 _           = []
