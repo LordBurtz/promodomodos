@@ -41,3 +41,5 @@ import qualified U02.Student as S
 -- to
 import qualified U02.Solution as S
 ```
+
+[![GitHub CI](https://github.com/LordBurtz/promodomodos/workflows/tests/badge.svg)](https://github.com/LordBurtz/promodomodos/actions)
