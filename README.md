@@ -1,5 +1,5 @@
 # promodomodos
-## rewrite because why not
+## rewrite of [promodomo](https://github.com/LordBurtz/promodomo) because why not
 
 Self-check tests for the LMU PLAI Haskell exercise sheets (u02–u13).
 
