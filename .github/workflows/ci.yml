@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sheet: [u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12, u13]
+        sheet: [u04, u05, u06, u07, u08, u09, u10, u11, u12, u13]
     steps:
       - uses: actions/checkout@v4
       - uses: haskell-actions/setup@v2
@@ -35,8 +35,6 @@ jobs:
       - name: Point specs at Solution (push to master only)
         if: github.event_name == 'push'
         run: |
-          # Rewrite "import UXX.Student" -> "import UXX.Solution" in every spec
-          # so master-branch CI validates the reference solutions.
           for f in test/U*Spec.hs; do
             sed -i -E 's/\b(U[0-9]{2})\.Student\b/\1.Solution/g' "$f"
           done
@@ -44,9 +42,117 @@ jobs:
       - run: cabal build ${{ matrix.sheet }}
       - run: cabal test ${{ matrix.sheet }} --test-show-details=streaming --test-options "--fail-on=pending"
 
+  u02:
+    name: u02
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.6'
+          cabal-version: '3.10'
+      - name: Cache cabal store
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/store
+            dist-newstyle
+          key: ${{ runner.os }}-ghc9.6-${{ hashFiles('promodomodos.cabal', 'cabal.project') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc9.6-
+      - name: Point specs at Solution (push to master only)
+        if: github.event_name == 'push'
+        run: |
+          for f in test/U*Spec.hs; do
+            sed -i -E 's/\b(U[0-9]{2})\.Student\b/\1.Solution/g' "$f"
+          done
+      - run: cabal update
+      - run: cabal build u02
+      - name: alleGleich
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /alleGleich/"
+      - name: ungerade
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /ungerade/"
+      - name: ende
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /ende/"
+      - name: rest
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /rest/"
+      - name: laenge
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /laenge/"
+      - name: vokale
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /vokale/"
+      - name: faktoren
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /faktoren/"
+      - name: div8Rest4
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /div8Rest4/"
+      - name: geradeZahlen2
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /geradeZahlen2/"
+      - name: pytri
+        continue-on-error: true
+        run: cabal test u02 --test-show-details=streaming --test-options "--fail-on=pending --match /pytri/"
+      - name: Fail job if any function failed
+        if: always() && contains(toJSON(steps.*.outcome), 'failure')
+        run: exit 1
+
+  u03:
+    name: u03
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.6'
+          cabal-version: '3.10'
+      - name: Cache cabal store
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/store
+            dist-newstyle
+          key: ${{ runner.os }}-ghc9.6-${{ hashFiles('promodomodos.cabal', 'cabal.project') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc9.6-
+      - name: Point specs at Solution (push to master only)
+        if: github.event_name == 'push'
+        run: |
+          for f in test/U*Spec.hs; do
+            sed -i -E 's/\b(U[0-9]{2})\.Student\b/\1.Solution/g' "$f"
+          done
+      - run: cabal update
+      - run: cabal build u03
+      - name: note
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match /note/"
+      - name: tax
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match /tax/"
+      - name: length
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match \"/length' and length''/\""
+      - name: reverse
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match \"/reverse' and reverse''/\""
+      - name: append
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match \"/append' and append''/\""
+      - name: take
+        continue-on-error: true
+        run: cabal test u03 --test-show-details=streaming --test-options "--fail-on=pending --match \"/take' and take''/\""
+      - name: Fail job if any function failed
+        if: always() && contains(toJSON(steps.*.outcome), 'failure')
+        run: exit 1
+
   aggregate:
     name: overall
-    needs: sheet
+    needs: [sheet, u02, u03]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -58,7 +164,6 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          # Count job results from this workflow run (only the 'sheet' matrix jobs).
           jobs_json=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --paginate)
           total=$(echo "$jobs_json" | jq '[.jobs[] | select((.name | startswith("u")))] | length')
           passed=$(echo "$jobs_json" | jq '[.jobs[] | select((.name | startswith("u")) and (.conclusion == "success"))] | length')
