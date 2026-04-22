@@ -14,7 +14,7 @@ cabal test all
 ## Run a single sheet
 
 ```sh
-cabal test u05
+cabal test -v0 u05
 ```
 
 Replace `u05` with any of `u02`…`u13`.

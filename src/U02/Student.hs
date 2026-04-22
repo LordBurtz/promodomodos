@@ -1,7 +1,6 @@
 module U02.Student where
 
 -- Übungsblatt 2: List Comprehension
--- Fill in each body. Remove `undefined` and write your own solution.
 
 alleGleich :: Integer -> Integer -> Integer -> Bool
 alleGleich a b c = undefined
