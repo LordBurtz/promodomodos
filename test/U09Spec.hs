@@ -1,10 +1,11 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import U09.Student 
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   let tree        = Node 6 (Node 1 Empty (Node 3 Empty (leaf 5)))
                            (Node 8 Empty (Node 12 (leaf 9) Empty))
       balanced    = Node 6 (Node 3 (leaf 1) (leaf 5)) (Node 9 (leaf 8) (leaf 12))

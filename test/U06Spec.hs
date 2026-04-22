@@ -1,11 +1,12 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Test.QuickCheck ( Testable(property) )
 import U06.Student
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   let mario = Astronaut "Mario" Crewmate Tot ["Rettet Peach"] Rot
       wario = Astronaut "Mario" Impostor Lebendig ["Hilf Bowser"] Rot
       luigi = Astronaut "Luigi" Crewmate Lebendig [] Gelb

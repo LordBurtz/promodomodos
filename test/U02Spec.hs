@@ -1,12 +1,13 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Test.QuickCheck ( Testable(property) )
 import Data.List (sort)
 import U02.Student
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "alleGleich" $ do
     it "returns True for three equal values"   $ alleGleich 1 1 1 `shouldBe` True
     it "returns False for differing values"    $ alleGleich 1 2 1 `shouldBe` False

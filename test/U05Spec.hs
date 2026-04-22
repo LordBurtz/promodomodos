@@ -1,10 +1,11 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import U05.Student
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   let messi   = Player "Messi"    "Inter Miami" 10 LeftF  Forward
       suarez  = Player "Suarez"   "Inter Miami"  9 RightF Forward
       busq    = Player "Busquets" "Inter Miami"  5 RightF Midfielder

@@ -1,10 +1,11 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import qualified U10.Student as S
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "sing" $ do
     it "laut uppercases"     $ S.sing "laut"  "Hello" `shouldBe` "HELLO"
     it "leise lowercases"    $ S.sing "leise" "Hello" `shouldBe` "hello"

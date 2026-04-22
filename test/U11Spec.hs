@@ -1,6 +1,7 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import qualified U11.Student as S
 import U11.Student (Liste(..), Box(..))
 
@@ -13,7 +14,7 @@ fromList :: [a] -> Liste a
 fromList = foldr Cons Nil
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "negateFunctor" $ do
     it "Maybe"  $ S.negateFunctor (Just (3 :: Int)) `shouldBe` Just (-3)
     it "list"   $ S.negateFunctor [1,2,3 :: Int] `shouldBe` [-1,-2,-3]

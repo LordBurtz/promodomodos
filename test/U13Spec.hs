@@ -1,11 +1,12 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Data.List (sort)
 import U13.Student
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "arithmetic" $ do
     it "plus positive"    $ plus 3 4 `shouldBe` 7
     it "plus neg left"    $ plus (-3) 4 `shouldBe` 1

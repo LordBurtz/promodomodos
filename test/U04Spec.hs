@@ -1,12 +1,13 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Test.QuickCheck ( Testable(property) )
 import Data.List (sort)
 import qualified U04.Student as S
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "isPalindrome" $ do
     it "empty is palindrome"      $ S.isPalindrome ""       `shouldBe` True
     it "single char"              $ S.isPalindrome "x"      `shouldBe` True

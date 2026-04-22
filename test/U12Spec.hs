@@ -1,6 +1,7 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe, shouldReturn )
+import SpecHelpers (stubCatch)
 import Data.IORef ( IORef, modifyIORef, newIORef, readIORef )
 import U12.Student
 
@@ -11,7 +12,7 @@ step ref next x = do
   return next
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "chainAction1" $ do
     it "empty returns start" $ do
       r <- chainAction1 (5 :: Int) []

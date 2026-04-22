@@ -1,11 +1,12 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Test.QuickCheck ( Testable(property) )
 import qualified U03.Student as S
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "note" $ do
     it "100 -> 1 sehr gut"         $ S.note 100 `shouldBe` (1, "sehr gut")
     it "75 -> 2 gut (boundary)"    $ S.note 75  `shouldBe` (2, "gut")

@@ -1,11 +1,12 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import qualified U08.Student as S
 import U08.Student (ComplexNumber(..), Triple(..))
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "ComplexNumber Monoid" $ do
     let z1 = C (2, 3)
         z2 = C (1, -1)

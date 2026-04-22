@@ -1,11 +1,12 @@
 module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
+import SpecHelpers (stubCatch)
 import Test.QuickCheck ( Testable(property) )
 import qualified U07.Student as S
 
 main :: IO ()
-main = hspec $ do
+main = hspec $ stubCatch $ do
   describe "elem' / elem''" $ do
     it "present"   $ S.elem'  3 [1,2,3 :: Int] `shouldBe` True
     it "absent"    $ S.elem'' 9 [1,2,3 :: Int] `shouldBe` False

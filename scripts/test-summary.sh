@@ -18,6 +18,8 @@ for s in "${sheets[@]}"; do
   fi
   total=$(echo "$line" | awk '{print $1}')
   fails=$(echo "$line" | awk '{print $3}')
-  passed=$((total - fails))
+  pending=$(echo "$line" | grep -oE '[0-9]+ pending' | awk '{print $1}')
+  pending=${pending:-0}
+  passed=$((total - fails - pending))
   printf '%s\n' "$s: passed $passed / $total"
 done

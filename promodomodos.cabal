@@ -33,8 +33,9 @@ library
 common testdeps
     import:           warnings, lang
     hs-source-dirs:   test
-    build-depends:    base, promodomodos, hspec, QuickCheck
+    build-depends:    base, promodomodos, hspec, hspec-core, QuickCheck
     ghc-options:      -threaded
+    other-modules:    SpecHelpers
 
 test-suite u02
     import:           testdeps
