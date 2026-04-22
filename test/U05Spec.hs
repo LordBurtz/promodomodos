@@ -1,8 +1,8 @@
 module Main where
 
-import Test.Hspec
-import qualified U05.Student as S
-import U05.Student (Player(..), Foot(..), Position(..))
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import qualified U05.Solution as S
+import U05.Solution (Player(..), Foot(..), Position(..))
 
 main :: IO ()
 main = hspec $ do

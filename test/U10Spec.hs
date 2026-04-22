@@ -1,7 +1,7 @@
 module Main where
 
-import Test.Hspec
-import qualified U10.Student as S
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import qualified U10.Solution as S
 
 main :: IO ()
 main = hspec $ do

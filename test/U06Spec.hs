@@ -1,9 +1,9 @@
 module Main where
 
-import Test.Hspec
-import Test.QuickCheck
-import qualified U06.Student as S
-import U06.Student (Astronaut(..), Rolle(..), Zustand(..), Farbe(..), ML(..))
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import Test.QuickCheck ( Testable(property) )
+import qualified U06.Solution as S
+import U06.Solution (Astronaut(..), Rolle(..), Zustand(..), Farbe(..), ML(..))
 
 main :: IO ()
 main = hspec $ do

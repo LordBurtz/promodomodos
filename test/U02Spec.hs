@@ -1,9 +1,9 @@
 module Main where
 
-import Test.Hspec
-import Test.QuickCheck
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import Test.QuickCheck ( Testable(property) )
 import Data.List (sort)
-import qualified U02.Student as S
+import qualified U02.Solution as S
 
 main :: IO ()
 main = hspec $ do

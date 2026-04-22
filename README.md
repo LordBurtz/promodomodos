@@ -25,6 +25,14 @@ Replace `u05` with any of `u02`…`u13`.
 cabal test u05 --test-show-details=streaming
 ```
 
+## Per-sheet pass/total summary
+
+```sh
+./scripts/test-summary.sh
+```
+
+Runs every suite and prints lines like `u02: passed 27 / 27`.
+
 ## Think my tests are wrong?
 
 In the offending test file exchange the import from `U02.Student` to `U02.Solution`

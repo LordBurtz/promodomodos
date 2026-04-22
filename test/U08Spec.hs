@@ -1,8 +1,8 @@
 module Main where
 
-import Test.Hspec
-import qualified U08.Student as S
-import U08.Student (ComplexNumber(..), Triple(..))
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import qualified U08.Solution as S
+import U08.Solution (ComplexNumber(..), Triple(..))
 
 main :: IO ()
 main = hspec $ do

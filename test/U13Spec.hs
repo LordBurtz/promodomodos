@@ -1,9 +1,9 @@
 module Main where
 
-import Test.Hspec
+import Test.Hspec ( hspec, describe, it, shouldBe )
 import Data.List (sort)
-import qualified U13.Student as S
-import U13.Student (Team(..), Pokemon(..))
+import qualified U13.Solution as S
+import U13.Solution (Team(..), Pokemon(..))
 
 main :: IO ()
 main = hspec $ do

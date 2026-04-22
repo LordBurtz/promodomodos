@@ -1,9 +1,9 @@
 module Main where
 
-import Test.Hspec
-import Data.IORef
-import qualified U12.Student as S
-import U12.Student (Logger(..), Match(..))
+import Test.Hspec ( hspec, describe, it, shouldBe, shouldReturn )
+import Data.IORef ( IORef, modifyIORef, newIORef, readIORef )
+import qualified U12.Solution as S
+import U12.Solution (Logger(..), Match(..))
 
 -- helper: run a chain in IO that records each step into an IORef
 step :: IORef [Int] -> Int -> Int -> IO Int

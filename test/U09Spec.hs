@@ -1,8 +1,8 @@
 module Main where
 
-import Test.Hspec
-import qualified U09.Student as S
-import U09.Student (BinTree(..), Term(..), BinOp(..), UnOp(..), leaf)
+import Test.Hspec ( hspec, describe, it, shouldBe )
+import qualified U09.Solution as S
+import U09.Solution (BinTree(..), Term(..), BinOp(..), UnOp(..), leaf)
 
 main :: IO ()
 main = hspec $ do
