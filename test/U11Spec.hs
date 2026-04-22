@@ -2,8 +2,7 @@ module Main where
 
 import Test.Hspec ( hspec, describe, it, shouldBe )
 import SpecHelpers (stubCatch)
-import qualified U11.Student as S
-import U11.Student (Liste(..), Box(..))
+import U11.Student
 
 takeL :: Int -> Liste a -> [a]
 takeL 0 _           = []
@@ -16,9 +15,9 @@ fromList = foldr Cons Nil
 main :: IO ()
 main = hspec $ stubCatch $ do
   describe "negateFunctor" $ do
-    it "Maybe"  $ S.negateFunctor (Just (3 :: Int)) `shouldBe` Just (-3)
-    it "list"   $ S.negateFunctor [1,2,3 :: Int] `shouldBe` [-1,-2,-3]
-    it "Nothing"$ S.negateFunctor (Nothing :: Maybe Int) `shouldBe` Nothing
+    it "Maybe"  $ negateFunctor (Just (3 :: Int)) `shouldBe` Just (-3)
+    it "list"   $ negateFunctor [1,2,3 :: Int] `shouldBe` [-1,-2,-3]
+    it "Nothing"$ negateFunctor (Nothing :: Maybe Int) `shouldBe` Nothing
 
   describe "Liste Functor" $ do
     it "maps over Cons" $
@@ -33,17 +32,17 @@ main = hspec $ stubCatch $ do
       takeL 4 (pure (7 :: Int) :: Liste Int) `shouldBe` [7,7,7,7]
 
   describe "withdraw" $ do
-    it "normal"          $ S.withdraw 20 (10, 100) `shouldBe` Just (30, 100)
-    it "negative fails"  $ S.withdraw (-1) (0, 100) `shouldBe` Nothing
-    it "overdraw fails"  $ S.withdraw 50 (60, 100) `shouldBe` Nothing
+    it "normal"          $ withdraw 20 (10, 100) `shouldBe` Just (30, 100)
+    it "negative fails"  $ withdraw (-1) (0, 100) `shouldBe` Nothing
+    it "overdraw fails"  $ withdraw 50 (60, 100) `shouldBe` Nothing
 
   describe "deposit" $ do
-    it "normal"          $ S.deposit 50 (10, 100) `shouldBe` Just (10, 150)
-    it "negative fails"  $ S.deposit (-5) (0, 0) `shouldBe` Nothing
+    it "normal"          $ deposit 50 (10, 100) `shouldBe` Just (10, 150)
+    it "negative fails"  $ deposit (-5) (0, 0) `shouldBe` Nothing
 
   describe "accountState" $ do
-    it "balance"         $ S.accountState (30, 100) `shouldBe` Just 70
-    it "negative ok"     $ S.accountState (150, 100) `shouldBe` Just (-50)
+    it "balance"         $ accountState (30, 100) `shouldBe` Just 70
+    it "negative ok"     $ accountState (150, 100) `shouldBe` Just (-50)
 
   describe "Box Functor" $ do
     it "Full"  $ fmap (+1) (Full (3 :: Int)) `shouldBe` Full 4
