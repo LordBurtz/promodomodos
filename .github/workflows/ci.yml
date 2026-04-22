@@ -34,7 +34,7 @@ jobs:
             ${{ runner.os }}-ghc9.6-
       - run: cabal update
       - run: cabal build ${{ matrix.sheet }}
-      - run: cabal test ${{ matrix.sheet }} --test-show-details=streaming
+      - run: cabal test ${{ matrix.sheet }} --test-show-details=streaming --test-options "--fail-on=pending"
 
   aggregate:
     name: overall
