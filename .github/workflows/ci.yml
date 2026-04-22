@@ -32,6 +32,14 @@ jobs:
           key: ${{ runner.os }}-ghc9.6-${{ hashFiles('promodomodos.cabal', 'cabal.project') }}
           restore-keys: |
             ${{ runner.os }}-ghc9.6-
+      - name: Point specs at Solution (push to master only)
+        if: github.event_name == 'push'
+        run: |
+          # Rewrite "import UXX.Student" -> "import UXX.Solution" in every spec
+          # so master-branch CI validates the reference solutions.
+          for f in test/U*Spec.hs; do
+            sed -i -E 's/\b(U[0-9]{2})\.Student\b/\1.Solution/g' "$f"
+          done
       - run: cabal update
       - run: cabal build ${{ matrix.sheet }}
       - run: cabal test ${{ matrix.sheet }} --test-show-details=streaming --test-options "--fail-on=pending"
